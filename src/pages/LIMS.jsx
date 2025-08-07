@@ -1,28 +1,21 @@
 import React from 'react'
 import { motion } from 'framer-motion'
+import DashboardGrid from '../components/GridLayout'
+import usePersistedLayout from '../hooks/usePersistedLayout'
 import {
   LineChart,
-  Line,
   AreaChart,
-  Area,
-  BarChart,
-  Bar,
   PieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  ScatterChart,
-  Scatter,
+  ScatterChart
+} from '../components/charts'
+import { 
   RadarChart,
   PolarGrid,
   PolarAngleAxis,
   PolarRadiusAxis,
-  Radar
+  Radar,
+  ResponsiveContainer,
+  Tooltip
 } from 'recharts'
 import './DashboardPage.css'
 
@@ -91,6 +84,46 @@ const LIMS = () => {
     { month: 'Jun', lead: 0.001, mercury: 0.001, benzene: 0.3, toluene: 0.5 }
   ]
 
+  // Grid layout configuration for different breakpoints
+  const defaultGridLayouts = {
+    lg: [
+      { i: 'quality-trends', x: 0, y: 0, w: 8, h: 6 },
+      { i: 'sample-status', x: 8, y: 0, w: 4, h: 5 },
+      { i: 'compliance-score', x: 8, y: 5, w: 4, h: 5 },
+      { i: 'test-results', x: 0, y: 6, w: 4, h: 7 },
+      { i: 'batch-quality', x: 4, y: 6, w: 4, h: 6 },
+      { i: 'contaminant-trends', x: 0, y: 13, w: 8, h: 6 },
+      { i: 'instrument-status', x: 8, y: 10, w: 4, h: 9 },
+      { i: 'key-metrics', x: 0, y: 19, w: 8, h: 2 }
+    ],
+    md: [
+      { i: 'quality-trends', x: 0, y: 0, w: 10, h: 5 },
+      { i: 'sample-status', x: 0, y: 5, w: 5, h: 5 },
+      { i: 'compliance-score', x: 5, y: 5, w: 5, h: 5 },
+      { i: 'test-results', x: 0, y: 10, w: 5, h: 7 },
+      { i: 'batch-quality', x: 5, y: 10, w: 5, h: 5 },
+      { i: 'contaminant-trends', x: 0, y: 17, w: 10, h: 5 },
+      { i: 'instrument-status', x: 5, y: 15, w: 5, h: 7 },
+      { i: 'key-metrics', x: 0, y: 22, w: 10, h: 3 }
+    ],
+    sm: [
+      { i: 'quality-trends', x: 0, y: 0, w: 6, h: 5 },
+      { i: 'sample-status', x: 0, y: 5, w: 6, h: 5 },
+      { i: 'compliance-score', x: 0, y: 10, w: 6, h: 5 },
+      { i: 'test-results', x: 0, y: 15, w: 6, h: 7 },
+      { i: 'batch-quality', x: 0, y: 22, w: 6, h: 5 },
+      { i: 'contaminant-trends', x: 0, y: 27, w: 6, h: 5 },
+      { i: 'instrument-status', x: 0, y: 32, w: 6, h: 7 },
+      { i: 'key-metrics', x: 0, y: 39, w: 6, h: 3 }
+    ]
+  }
+
+  // Use the persistent layout hook
+  const { layouts, onLayoutChange, resetLayouts } = usePersistedLayout(
+    'lims_dashboard_layouts',
+    defaultGridLayouts
+  )
+
   const pageVariants = {
     initial: { opacity: 0, x: 50 },
     in: { opacity: 1, x: 0 },
@@ -141,14 +174,14 @@ const LIMS = () => {
           <p>Comprehensive lab data management and quality control analytics</p>
         </motion.div>
 
-        <motion.div
-          className="dashboard-grid"
-          variants={containerVariants}
-          initial="initial"
-          animate="in"
+        <DashboardGrid 
+          layouts={layouts} 
+          rowHeight={60}
+          onLayoutChange={onLayoutChange}
+          onResetLayouts={resetLayouts}
         >
           {/* Quality Trends */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="quality-trends" className="dashboard-card">
             <div className="card-header">
               <h3>Quality Parameter Trends</h3>
               <div className="status-indicator healthy">
@@ -157,64 +190,36 @@ const LIMS = () => {
               </div>
             </div>
             <div className="chart-container">
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={qualityTrendsData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                  <XAxis dataKey="date" stroke="#ffffff" />
-                  <YAxis stroke="#ffffff" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Legend />
-                  <Line type="monotone" dataKey="sulfur" stroke="#667eea" strokeWidth={3} name="Sulfur (%)" />
-                  <Line type="monotone" dataKey="density" stroke="#764ba2" strokeWidth={3} name="Density (g/cm³)" />
-                  <Line type="monotone" dataKey="viscosity" stroke="#f093fb" strokeWidth={3} name="Viscosity (cSt)" />
-                  <Line type="monotone" dataKey="water" stroke="#f5576c" strokeWidth={3} name="Water Content (%)" />
-                </LineChart>
-              </ResponsiveContainer>
+              <LineChart
+                data={qualityTrendsData}
+                lines={[
+                  { dataKey: 'sulfur', stroke: '#0072CE', strokeWidth: 3, name: 'Sulfur (%)' },
+                  { dataKey: 'density', stroke: '#58B947', strokeWidth: 3, name: 'Density (g/cm³)' },
+                  { dataKey: 'viscosity', stroke: '#00AEEF', strokeWidth: 3, name: 'Viscosity (cSt)' },
+                  { dataKey: 'water', stroke: '#E84545', strokeWidth: 3, name: 'Water Content (%)' }
+                ]}
+                xAxisKey="date"
+                height={300}
+              />
             </div>
-          </motion.div>
+          </div>
 
           {/* Sample Status */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="sample-status" className="dashboard-card">
             <div className="card-header">
               <h3>Sample Analysis Status</h3>
             </div>
             <div className="chart-container">
-              <ResponsiveContainer width="100%" height={250}>
-                <PieChart>
-                  <Pie
-                    data={sampleStatusData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={100}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {sampleStatusData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.fill} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
+              <PieChart
+                data={sampleStatusData}
+                height={250}
+                innerRadius={60}
+              />
             </div>
-          </motion.div>
+          </div>
 
           {/* Compliance Dashboard */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="compliance-score" className="dashboard-card">
             <div className="card-header">
               <h3>Compliance Score</h3>
             </div>
@@ -227,8 +232,8 @@ const LIMS = () => {
                   <Radar
                     name="Compliance"
                     dataKey="value"
-                    stroke="#667eea"
-                    fill="#667eea"
+                    stroke="#0072CE"
+                    fill="#0072CE"
                     fillOpacity={0.3}
                     strokeWidth={2}
                   />
@@ -242,10 +247,10 @@ const LIMS = () => {
                 </RadarChart>
               </ResponsiveContainer>
             </div>
-          </motion.div>
+          </div>
 
           {/* Test Results */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="test-results" className="dashboard-card">
             <div className="card-header">
               <h3>Recent Test Results</h3>
             </div>
@@ -271,35 +276,28 @@ const LIMS = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Batch Quality Analysis */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="batch-quality" className="dashboard-card">
             <div className="card-header">
               <h3>Batch Quality vs Volume Analysis</h3>
             </div>
             <div className="chart-container">
-              <ResponsiveContainer width="100%" height={300}>
-                <ScatterChart data={batchAnalysisData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                  <XAxis dataKey="volume" stroke="#ffffff" name="Volume" unit="bbl" />
-                  <YAxis dataKey="quality" stroke="#ffffff" name="Quality" unit="%" />
-                  <Tooltip
-                    cursor={{ strokeDasharray: '3 3' }}
-                    contentStyle={{
-                      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Scatter name="Batches" dataKey="quality" fill="#667eea" />
-                </ScatterChart>
-              </ResponsiveContainer>
+              <ScatterChart
+                data={batchAnalysisData}
+                xAxisKey="volume"
+                yAxisKey="quality"
+                height={300}
+                dots={[
+                  { dataKey: 'quality', fill: '#0072CE', name: 'Batches' }
+                ]}
+              />
             </div>
-          </motion.div>
+          </div>
 
           {/* Contaminant Trends */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="contaminant-trends" className="dashboard-card">
             <div className="card-header">
               <h3>Contaminant Level Monitoring</h3>
               <div className="status-indicator healthy">
@@ -308,30 +306,22 @@ const LIMS = () => {
               </div>
             </div>
             <div className="chart-container">
-              <ResponsiveContainer width="100%" height={300}>
-                <AreaChart data={contaminantTrendsData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                  <XAxis dataKey="month" stroke="#ffffff" />
-                  <YAxis stroke="#ffffff" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'rgba(10, 10, 15, 0.9)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Legend />
-                  <Area type="monotone" dataKey="lead" stackId="1" stroke="#667eea" fill="#667eea" fillOpacity={0.6} name="Lead (ppm)" />
-                  <Area type="monotone" dataKey="mercury" stackId="2" stroke="#764ba2" fill="#764ba2" fillOpacity={0.6} name="Mercury (ppm)" />
-                  <Area type="monotone" dataKey="benzene" stackId="3" stroke="#f093fb" fill="#f093fb" fillOpacity={0.6} name="Benzene (%)" />
-                  <Area type="monotone" dataKey="toluene" stackId="4" stroke="#f5576c" fill="#f5576c" fillOpacity={0.6} name="Toluene (%)" />
-                </AreaChart>
-              </ResponsiveContainer>
+              <AreaChart
+                data={contaminantTrendsData}
+                areas={[
+                  { dataKey: 'lead', stroke: '#0072CE', fill: '#0072CE', stackId: '1', name: 'Lead (ppm)' },
+                  { dataKey: 'mercury', stroke: '#58B947', fill: '#58B947', stackId: '2', name: 'Mercury (ppm)' },
+                  { dataKey: 'benzene', stroke: '#00AEEF', fill: '#00AEEF', stackId: '3', name: 'Benzene (%)' },
+                  { dataKey: 'toluene', stroke: '#E84545', fill: '#E84545', stackId: '4', name: 'Toluene (%)' }
+                ]}
+                xAxisKey="month"
+                height={300}
+              />
             </div>
-          </motion.div>
+          </div>
 
           {/* Instrument Status */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="instrument-status" className="dashboard-card">
             <div className="card-header">
               <h3>Instrument Status</h3>
             </div>
@@ -357,10 +347,10 @@ const LIMS = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Key Laboratory Metrics */}
-          <motion.div className="dashboard-card metrics-grid" variants={itemVariants}>
+          <div key="key-metrics" className="dashboard-card metrics-grid">
             <div className="metric-item">
               <div className="metric-value">99.2%</div>
               <div className="metric-label">Test Accuracy</div>
@@ -373,8 +363,8 @@ const LIMS = () => {
               <div className="metric-value">95.8%</div>
               <div className="metric-label">Quality Compliance</div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </DashboardGrid>
       </div>
     </motion.div>
   )

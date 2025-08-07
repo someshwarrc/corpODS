@@ -1,6 +1,8 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { LineChart, AreaChart, RadialBarChart } from '../components/charts'
+import DashboardGrid from '../components/GridLayout'
+import usePersistedLayout from '../hooks/usePersistedLayout'
 import './DashboardPage.css'
 
 const AssetAnalytics = () => {
@@ -61,28 +63,39 @@ const AssetAnalytics = () => {
     duration: 0.6
   }
 
-  const containerVariants = {
-    initial: { opacity: 0 },
-    in: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
+  // Grid layout configuration
+  const defaultGridLayouts = {
+    lg: [
+      { i: 'equipment-health', x: 0, y: 0, w: 6, h: 5 },
+      { i: 'maintenance-costs', x: 6, y: 0, w: 6, h: 5 },
+      { i: 'failure-prediction', x: 0, y: 5, w: 4, h: 10 },
+      { i: 'asset-utilization', x: 4, y: 10, w: 8, h: 5 },
+      { i: 'vibration-analysis', x: 4, y: 5, w: 8, h: 5 },
+      { i: 'key-metrics', x: 0, y: 15, w: 12, h: 3 }
+    ],
+    md: [
+      { i: 'equipment-health', x: 0, y: 0, w: 5, h: 5 },
+      { i: 'maintenance-costs', x: 5, y: 0, w: 5, h: 5 },
+      { i: 'failure-prediction', x: 0, y: 5, w: 5, h: 6 },
+      { i: 'asset-utilization', x: 5, y: 5, w: 5, h: 5 },
+      { i: 'vibration-analysis', x: 0, y: 11, w: 10, h: 5 },
+      { i: 'key-metrics', x: 0, y: 16, w: 10, h: 3 }
+    ],
+    sm: [
+      { i: 'equipment-health', x: 0, y: 0, w: 6, h: 5 },
+      { i: 'maintenance-costs', x: 0, y: 5, w: 6, h: 5 },
+      { i: 'failure-prediction', x: 0, y: 10, w: 6, h: 6 },
+      { i: 'asset-utilization', x: 0, y: 16, w: 6, h: 5 },
+      { i: 'vibration-analysis', x: 0, y: 21, w: 6, h: 5 },
+      { i: 'key-metrics', x: 0, y: 26, w: 6, h: 3 }
+    ]
   }
 
-  const itemVariants = {
-    initial: { y: 30, opacity: 0 },
-    in: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut'
-      }
-    }
-  }
+  // Use the persistent layout hook
+  const { layouts, onLayoutChange, resetLayouts } = usePersistedLayout(
+    'assetAnalytics_dashboard_layouts',
+    defaultGridLayouts
+  )
 
   return (
     <motion.div
@@ -94,19 +107,19 @@ const AssetAnalytics = () => {
       transition={pageTransition}
     >
       <div className="dashboard-container">
-        <motion.div className="dashboard-header" variants={itemVariants}>
+        <motion.div className="dashboard-header">
           <h1>Asset Predictive Analytics</h1>
           <p>Real-time equipment health monitoring and predictive maintenance insights for optimal asset performance</p>
         </motion.div>
 
-        <motion.div
-          className="dashboard-grid"
-          variants={containerVariants}
-          initial="initial"
-          animate="in"
+        <DashboardGrid 
+          layouts={layouts} 
+          rowHeight={70}
+          onLayoutChange={onLayoutChange}
+          onResetLayouts={resetLayouts}
         >
           {/* Equipment Health Trend */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="equipment-health" className="dashboard-card">
             <div className="card-header">
               <h3>Equipment Health Trend</h3>
               <div className="status-indicator healthy">
@@ -126,10 +139,10 @@ const AssetAnalytics = () => {
                 height={300}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Maintenance Costs */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="maintenance-costs" className="dashboard-card">
             <div className="card-header">
               <h3>Maintenance Costs</h3>
             </div>
@@ -145,10 +158,10 @@ const AssetAnalytics = () => {
                 height={250}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Asset Utilization */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="asset-utilization" className="dashboard-card">
             <div className="card-header">
               <h3>Asset Utilization</h3>
             </div>
@@ -158,10 +171,10 @@ const AssetAnalytics = () => {
                 height={250}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Failure Prediction */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="failure-prediction" className="dashboard-card">
             <div className="card-header">
               <h3>Failure Risk Assessment</h3>
             </div>
@@ -190,10 +203,10 @@ const AssetAnalytics = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Vibration Analysis */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="vibration-analysis" className="dashboard-card">
             <div className="card-header">
               <h3>Vibration Analysis - Critical Equipment</h3>
               <div className="status-indicator warning">
@@ -215,10 +228,10 @@ const AssetAnalytics = () => {
                 height={300}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Key Metrics */}
-          <motion.div className="dashboard-card metrics-grid" variants={itemVariants}>
+          <div key="key-metrics" className="dashboard-card metrics-grid">
             <div className="metric-item">
               <div className="metric-value">94.2%</div>
               <div className="metric-label">Overall Equipment Effectiveness</div>
@@ -231,8 +244,8 @@ const AssetAnalytics = () => {
               <div className="metric-value">$2.3M</div>
               <div className="metric-label">Maintenance Savings</div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </DashboardGrid>
       </div>
     </motion.div>
   )

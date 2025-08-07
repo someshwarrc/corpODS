@@ -1,6 +1,8 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { LineChart, AreaChart, BarChart, PieChart, ComposedChart } from '../components/charts'
+import DashboardGrid from '../components/GridLayout'
+import usePersistedLayout from '../hooks/usePersistedLayout'
 import './DashboardPage.css'
 
 const OperationsMonitoring = () => {
@@ -70,28 +72,42 @@ const OperationsMonitoring = () => {
     duration: 0.6
   }
 
-  const containerVariants = {
-    initial: { opacity: 0 },
-    in: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
+  // Grid layout configuration
+  const defaultGridLayouts = {
+    lg: [
+      { i: 'production-overview', x: 0, y: 0, w: 8, h: 6 },
+      { i: 'facilities-status', x: 8, y: 0, w: 4, h: 9 },
+      { i: 'alarm-distribution', x: 0, y: 6, w: 4, h: 5 },
+      { i: 'well-performance', x: 4, y: 6, w: 4, h: 5 },
+      { i: 'process-temperature', x: 0, y: 11, w: 8, h: 6 },
+      { i: 'flow-rates', x: 0, y: 17, w: 8, h: 6 },
+      { i: 'key-metrics', x: 8, y: 9, w: 4, h: 5 }
+    ],
+    md: [
+      { i: 'production-overview', x: 0, y: 0, w: 10, h: 5 },
+      { i: 'facilities-status', x: 0, y: 5, w: 5, h: 8 },
+      { i: 'alarm-distribution', x: 5, y: 5, w: 5, h: 5 },
+      { i: 'well-performance', x: 5, y: 10, w: 5, h: 5 },
+      { i: 'process-temperature', x: 0, y: 13, w: 10, h: 5 },
+      { i: 'flow-rates', x: 0, y: 18, w: 10, h: 5 },
+      { i: 'key-metrics', x: 0, y: 23, w: 10, h: 3 }
+    ],
+    sm: [
+      { i: 'production-overview', x: 0, y: 0, w: 6, h: 5 },
+      { i: 'facilities-status', x: 0, y: 5, w: 6, h: 8 },
+      { i: 'alarm-distribution', x: 0, y: 13, w: 6, h: 5 },
+      { i: 'well-performance', x: 0, y: 18, w: 6, h: 5 },
+      { i: 'process-temperature', x: 0, y: 23, w: 6, h: 5 },
+      { i: 'flow-rates', x: 0, y: 28, w: 6, h: 5 },
+      { i: 'key-metrics', x: 0, y: 33, w: 6, h: 3 }
+    ]
   }
 
-  const itemVariants = {
-    initial: { y: 30, opacity: 0 },
-    in: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut'
-      }
-    }
-  }
+  // Use the persistent layout hook
+  const { layouts, onLayoutChange, resetLayouts } = usePersistedLayout(
+    'operationsMonitoring_dashboard_layouts',
+    defaultGridLayouts
+  )
 
   return (
     <motion.div
@@ -103,19 +119,19 @@ const OperationsMonitoring = () => {
       transition={pageTransition}
     >
       <div className="dashboard-container">
-        <motion.div className="dashboard-header" variants={itemVariants}>
+        <div className="dashboard-header">
           <h1>Operations Monitoring</h1>
           <p>Real-time operational data, facility performance, and production monitoring for optimal efficiency</p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="dashboard-grid"
-          variants={containerVariants}
-          initial="initial"
-          animate="in"
+        <DashboardGrid 
+          layouts={layouts} 
+          rowHeight={60}
+          onLayoutChange={onLayoutChange}
+          onResetLayouts={resetLayouts}
         >
           {/* Production Overview */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="production-overview" className="dashboard-card">
             <div className="card-header">
               <h3>Production Overview</h3>
               <div className="status-indicator healthy">
@@ -138,10 +154,10 @@ const OperationsMonitoring = () => {
                 height={300}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Facilities Status */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="facilities-status" className="dashboard-card">
             <div className="card-header">
               <h3>Facilities Status</h3>
             </div>
@@ -173,10 +189,10 @@ const OperationsMonitoring = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Alarm Distribution */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="alarm-distribution" className="dashboard-card">
             <div className="card-header">
               <h3>Active Alarms</h3>
             </div>
@@ -187,10 +203,10 @@ const OperationsMonitoring = () => {
                 innerRadius={60}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Well Performance */}
-          <motion.div className="dashboard-card medium" variants={itemVariants}>
+          <div key="well-performance" className="dashboard-card">
             <div className="card-header">
               <h3>Well Performance</h3>
             </div>
@@ -205,10 +221,10 @@ const OperationsMonitoring = () => {
                 height={250}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Process Temperature */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="process-temperature" className="dashboard-card">
             <div className="card-header">
               <h3>Process Temperature Monitoring</h3>
               <div className="status-indicator warning">
@@ -230,10 +246,10 @@ const OperationsMonitoring = () => {
                 height={300}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Flow Rates */}
-          <motion.div className="dashboard-card large" variants={itemVariants}>
+          <div key="flow-rates" className="dashboard-card">
             <div className="card-header">
               <h3>Flow Rate Trends</h3>
             </div>
@@ -249,10 +265,10 @@ const OperationsMonitoring = () => {
                 height={300}
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Key Metrics */}
-          <motion.div className="dashboard-card metrics-grid" variants={itemVariants}>
+          <div key="key-metrics" className="dashboard-card metrics-grid">
             <div className="metric-item">
               <div className="metric-value">98.7%</div>
               <div className="metric-label">Overall Equipment Effectiveness</div>
@@ -269,8 +285,8 @@ const OperationsMonitoring = () => {
               <div className="metric-value">99.2%</div>
               <div className="metric-label">System Uptime</div>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </DashboardGrid>
       </div>
     </motion.div>
   )

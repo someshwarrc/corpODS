@@ -1,5 +1,6 @@
 * {
   margin: 0;
+  box-sizing: border-box;
   /* Global button styles */
 .btn-primary {
   background: linear-gradient(135deg, #58B947 0%, #0072CE 100%);

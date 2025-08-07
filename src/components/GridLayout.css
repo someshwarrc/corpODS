@@ -1,0 +1,215 @@
+/* Grid Layout Styles */
+.dashboard-grid-container {
+  width: 100%;
+  padding: 0;
+  position: relative;
+}
+
+/* Grid Controls */
+.grid-controls {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  z-index: 1000;
+}
+
+.reset-layout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(88, 185, 71, 0.1);
+  border: 1px solid rgba(88, 185, 71, 0.3);
+  color: #58B947;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.reset-layout-btn:hover {
+  background: rgba(88, 185, 71, 0.2);
+  border-color: #58B947;
+  transform: translateY(-1px);
+}
+
+.reset-layout-btn:active {
+  transform: translateY(0);
+}
+
+.react-grid-layout {
+  position: relative;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+  position: relative;
+  z-index: 1;
+}
+
+.react-grid-item.cssTransforms {
+  transition-property: transform;
+}
+
+/* Resize handle styles */
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  background: rgba(88, 185, 71, 0.3);
+  border-radius: 0 0 16px 0;
+  cursor: nw-resize;
+  z-index: 10;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #58B947;
+  border-bottom: 2px solid #58B947;
+}
+
+/* Dashboard card styling inside grid */
+.react-grid-item .dashboard-card {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1rem;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.react-grid-item .dashboard-card .card-header {
+  flex-shrink: 0;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.react-grid-item .dashboard-card .card-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.react-grid-item .dashboard-card .chart-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Ensure content fits properly in smaller cards */
+.react-grid-item .dashboard-card .facilities-list,
+.react-grid-item .dashboard-card .test-results-list,
+.react-grid-item .dashboard-card .instrument-list,
+.react-grid-item .dashboard-card .risk-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  max-height: 100%;
+  padding-right: 4px;
+}
+
+/* Compact list items */
+.react-grid-item .dashboard-card .facility-item,
+.react-grid-item .dashboard-card .test-item,
+.react-grid-item .dashboard-card .instrument-item,
+.react-grid-item .dashboard-card .risk-item {
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* Metrics grid specific styling */
+.react-grid-item .dashboard-card.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.5rem;
+  padding: 1rem;
+  align-content: center;
+}
+
+.react-grid-item .dashboard-card.metrics-grid .metric-item {
+  text-align: center;
+}
+
+.react-grid-item .dashboard-card.metrics-grid .metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.react-grid-item .dashboard-card.metrics-grid .metric-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .react-grid-item {
+    margin-bottom: 16px;
+  }
+  
+  .react-grid-item .dashboard-card {
+    padding: 0.75rem;
+  }
+}
+
+/* Dragging and interaction states */
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 1000;
+  transform: rotate(2deg);
+  opacity: 0.9;
+}
+
+.react-grid-item.react-draggable-dragging .dashboard-card {
+  box-shadow: 0 20px 40px rgba(88, 185, 71, 0.3);
+  border-color: #58B947;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: rgba(88, 185, 71, 0.2);
+  border: 2px dashed #58B947;
+  border-radius: 16px;
+  opacity: 0.8;
+  transition-duration: 100ms;
+}
+
+/* Resizing state */
+.react-grid-item.resizing {
+  opacity: 0.9;
+  z-index: 100;
+}
+
+.react-grid-item.resizing .dashboard-card {
+  border-color: #58B947;
+}
+
+/* Prevent text selection during drag */
+.react-grid-layout.dragging * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

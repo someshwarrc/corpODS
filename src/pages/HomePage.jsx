@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Sphere, MeshDistortMaterial, Float, Environment } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import DemoInstructions from '../components/DemoInstructions'
 import './HomePage.css'
 
 // Animated 3D sphere component
@@ -227,6 +228,9 @@ const HomePage = () => {
           />
         </svg>
       </motion.div>
+
+      {/* Demo Instructions */}
+      <DemoInstructions />
     </motion.div>
   )
 }

@@ -1,13 +1,22 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, AreaChart, Area } from 'recharts'
 import { InteractiveSphere, FloatingParticles } from '../components/3d'
+import { useInView } from '../hooks/useInView'
+import Chatbot from '../components/Chatbot/Chatbot'
 import './HomePage.css'
 
 const HomePage = () => {
+  const [isChatbotOpen, setIsChatbotOpen] = useState(false)
+  
+  // Intersection observer refs for scroll-triggered animations
+  const [overviewRef, overviewInView, overviewHasBeenInView] = useInView()
+  const [kpiRef, kpiInView, kpiHasBeenInView] = useInView()
+  const [chartsRef, chartsInView, chartsHasBeenInView] = useInView()
+
   // Sample data for KPI charts
   const revenueData = [
     { month: 'Jan', revenue: 12.5, target: 10 },
@@ -60,6 +69,21 @@ const HomePage = () => {
     }
   }
 
+  // Chart-specific animation variants for scroll-triggered animations
+  const chartItemVariants = {
+    initial: { y: 50, opacity: 0, scale: 0.9 },
+    in: {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 1.0,
+        ease: 'easeOut',
+        delay: 0.2
+      }
+    }
+  }
+
   return (
     <motion.div
       className="homepage"
@@ -106,8 +130,11 @@ const HomePage = () => {
       >
         {/* Overview Content Card */}
         <motion.div
+          ref={overviewRef}
           className="overview-card-left"
           variants={itemVariants}
+          initial="initial"
+          animate={overviewHasBeenInView ? "in" : "initial"}
         >
           <div className="card-header">
             <h3>System Overview</h3>
@@ -125,7 +152,13 @@ const HomePage = () => {
         </motion.div>
 
         {/* KPI Cards and Revenue Visuals */}
-        <motion.div className="kpi-section-left" variants={itemVariants}>
+        <motion.div 
+          ref={kpiRef}
+          className="kpi-section-left" 
+          variants={itemVariants}
+          initial="initial"
+          animate={kpiHasBeenInView ? "in" : "initial"}
+        >
           <div className="kpi-cards-left">
             <div className="kpi-card primary">
               <div className="kpi-header">
@@ -155,8 +188,19 @@ const HomePage = () => {
             </div>
           </div>
 
-          <div className="revenue-charts-left">
-            <div className="chart-card">
+          <motion.div 
+            ref={chartsRef}
+            className="revenue-charts-left"
+            variants={chartItemVariants}
+            initial="initial"
+            animate={chartsHasBeenInView ? "in" : "initial"}
+          >
+            <motion.div 
+              className="chart-card"
+              variants={chartItemVariants}
+              initial="initial"
+              animate={chartsHasBeenInView ? "in" : "initial"}
+            >
               <h4>Revenue vs Target (Monthly)</h4>
               <ResponsiveContainer width="100%" height={120}>
                 <LineChart data={revenueData}>
@@ -168,6 +212,11 @@ const HomePage = () => {
                     stroke="#58B947"
                     strokeWidth={3}
                     dot={{ r: 4, fill: '#58B947' }}
+                    strokeDasharray={chartsHasBeenInView ? "0" : "1000"}
+                    strokeDashoffset={chartsHasBeenInView ? "0" : "1000"}
+                    style={{
+                      transition: 'stroke-dashoffset 2s ease-in-out 0.5s'
+                    }}
                   />
                   <Line
                     type="monotone"
@@ -176,12 +225,21 @@ const HomePage = () => {
                     strokeWidth={2}
                     strokeDasharray="5 5"
                     dot={{ r: 3, fill: '#0072CE' }}
+                    style={{
+                      opacity: chartsHasBeenInView ? 1 : 0,
+                      transition: 'opacity 1s ease-in-out 1s'
+                    }}
                   />
                 </LineChart>
               </ResponsiveContainer>
-            </div>
+            </motion.div>
 
-            <div className="chart-card">
+            <motion.div 
+              className="chart-card"
+              variants={chartItemVariants}
+              initial="initial"
+              animate={chartsHasBeenInView ? "in" : "initial"}
+            >
               <h4>Quarterly Trend</h4>
               <ResponsiveContainer width="100%" height={120}>
                 <AreaChart data={monthlyTrendData}>
@@ -198,13 +256,16 @@ const HomePage = () => {
                     dataKey="value"
                     stroke="#58B947"
                     strokeWidth={2}
-                    fillOpacity={1}
+                    fillOpacity={chartsHasBeenInView ? 1 : 0}
                     fill="url(#colorRevenue)"
+                    style={{
+                      transition: 'fill-opacity 1.5s ease-in-out 0.7s'
+                    }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </motion.div>
       </motion.div>
 
@@ -297,6 +358,28 @@ const HomePage = () => {
           <span>Navigate to explore our dashboard solutions</span>
         </motion.div>
       </motion.div>
+
+      {/* Floating Chatbot Button */}
+      <motion.button
+        className="chatbot-float-button"
+        onClick={() => setIsChatbotOpen(true)}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, type: "spring", stiffness: 300 }}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+        <span className="chat-tooltip">Need help? Chat with us!</span>
+      </motion.button>
+
+      {/* Chatbot Component */}
+      <Chatbot 
+        isOpen={isChatbotOpen} 
+        onClose={() => setIsChatbotOpen(false)} 
+      />
     </motion.div>
   )
 }

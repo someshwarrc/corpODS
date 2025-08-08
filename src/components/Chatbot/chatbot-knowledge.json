@@ -1,0 +1,107 @@
+{
+  "welcomeMessage": "Hello! I'm your CorpODSV Assistant. How can I help you today?",
+  "fallbackMessage": "I can't help with that specific question right now, but I'm here to assist with oil and gas operations topics. Please select from the options above or try asking about our main service areas.",
+  "mainCategories": [
+    {
+      "id": "asset-analytics",
+      "label": "Asset Predictive Analytics",
+      "icon": "📊",
+      "description": "Equipment monitoring and predictive maintenance"
+    },
+    {
+      "id": "operations",
+      "label": "Operations Monitoring",
+      "icon": "⚡",
+      "description": "Real-time operational insights"
+    },
+    {
+      "id": "lims",
+      "label": "Laboratory Information",
+      "icon": "🧪",
+      "description": "Lab data management and analysis"
+    },
+    {
+      "id": "support",
+      "label": "Technical Support",
+      "icon": "🛠️",
+      "description": "Get help with our platform"
+    }
+  ],
+  "subcategories": {
+    "asset-analytics": [
+      {
+        "id": "equipment-health",
+        "label": "Equipment Health Monitoring",
+        "response": "Our Asset Predictive Analytics dashboard provides real-time equipment health monitoring with advanced AI algorithms. You can:\n\n• Monitor vibration, temperature, and pressure sensors\n• Receive predictive maintenance alerts\n• View equipment lifecycle analytics\n• Track performance trends\n\nWould you like to know more about specific monitoring capabilities?"
+      },
+      {
+        "id": "maintenance-scheduling",
+        "label": "Maintenance Scheduling",
+        "response": "Our intelligent maintenance scheduling system helps optimize your maintenance operations:\n\n• Predictive maintenance recommendations\n• Automated work order generation\n• Resource allocation optimization\n• Historical maintenance analytics\n\nThis reduces downtime by up to 35% and extends equipment lifespan."
+      },
+      {
+        "id": "failure-prediction",
+        "label": "Failure Prediction Models",
+        "response": "Our AI-powered failure prediction models analyze multiple data streams to forecast potential equipment failures:\n\n• Machine learning algorithms trained on historical data\n• Real-time anomaly detection\n• Risk scoring and prioritization\n• Early warning notifications\n\nTypical prediction accuracy: 85-92% with 2-4 week advance notice."
+      }
+    ],
+    "operations": [
+      {
+        "id": "production-monitoring",
+        "label": "Production Monitoring",
+        "response": "Monitor your production operations in real-time with our comprehensive dashboard:\n\n• Live production rates and volumes\n• Well performance analytics\n• Process optimization recommendations\n• Alarm management and notifications\n\nIntegrates with existing SCADA and DCS systems for seamless data flow."
+      },
+      {
+        "id": "safety-compliance",
+        "label": "Safety & Compliance",
+        "response": "Ensure safety and regulatory compliance with our monitoring tools:\n\n• HSE incident tracking and reporting\n• Environmental monitoring dashboards\n• Regulatory compliance status\n• Safety performance indicators\n\nAutomated reporting for EPA, OSHA, and other regulatory bodies."
+      },
+      {
+        "id": "workflow-optimization",
+        "label": "Workflow Optimization",
+        "response": "Optimize your operational workflows with data-driven insights:\n\n• Process efficiency analysis\n• Bottleneck identification\n• Resource utilization optimization\n• Performance benchmarking\n\nTypical efficiency improvements: 15-25% across key operational metrics."
+      }
+    ],
+    "lims": [
+      {
+        "id": "sample-management",
+        "label": "Sample Management",
+        "response": "Streamline your laboratory sample management processes:\n\n• Chain of custody tracking\n• Sample scheduling and routing\n• Quality control workflows\n• Results validation and approval\n\nFully integrated with field sampling operations and laboratory instruments."
+      },
+      {
+        "id": "quality-control",
+        "label": "Quality Control & Testing",
+        "response": "Comprehensive quality control and testing capabilities:\n\n• Automated test scheduling\n• Quality assurance protocols\n• Statistical process control\n• Trend analysis and reporting\n\nSupports crude oil, refined products, and environmental testing protocols."
+      },
+      {
+        "id": "regulatory-reporting",
+        "label": "Regulatory Reporting",
+        "response": "Automated regulatory reporting for laboratory operations:\n\n• EPA compliance reporting\n• Product quality certifications\n• Environmental monitoring reports\n• Custom regulatory templates\n\nReduces manual reporting time by 60-80% with automated data compilation."
+      }
+    ],
+    "support": [
+      {
+        "id": "getting-started",
+        "label": "Getting Started Guide",
+        "response": "Welcome to our platform! Here's how to get started:\n\n1. **Dashboard Overview**: Explore the main navigation to access Asset Analytics, Operations Monitoring, and LIMS modules\n2. **Data Integration**: Connect your existing systems via our API or data connectors\n3. **User Management**: Set up team access and permissions\n4. **Training Resources**: Access our knowledge base and video tutorials\n\nNeed help with a specific setup? Let me know!"
+      },
+      {
+        "id": "technical-issues",
+        "label": "Technical Issues",
+        "response": "For technical support, please try these steps:\n\n1. **Clear Browser Cache**: Refresh your browser or clear cache/cookies\n2. **Check Connection**: Verify your internet connection and VPN settings\n3. **Browser Compatibility**: We support Chrome, Firefox, Safari, and Edge (latest versions)\n4. **System Status**: Check our status page for any ongoing issues\n\nIf problems persist, contact our technical support team at support@corpodsv.com"
+      },
+      {
+        "id": "data-integration",
+        "label": "Data Integration Help",
+        "response": "We support integration with major industrial systems:\n\n**Supported Systems:**\n• PI System (OSIsoft)\n• Wonderware/AVEVA\n• Honeywell DCS\n• Emerson DeltaV\n• Custom databases via API\n\n**Integration Methods:**\n• REST APIs\n• OPC UA connectivity\n• Database connectors\n• File-based imports\n\nOur integration team can assist with custom setups."
+      }
+    ]
+  },
+  "quickReplies": {
+    "more_info": "Tell me more about this",
+    "demo_request": "Schedule a demo",
+    "contact_sales": "Contact sales team",
+    "back_to_main": "Back to main menu",
+    "technical_support": "Technical support"
+  }
+}

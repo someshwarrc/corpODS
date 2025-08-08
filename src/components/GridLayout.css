@@ -3,6 +3,8 @@
   width: 100%;
   padding: 0;
   position: relative;
+  min-height: calc(100vh - 200px);
+  height: auto;
 }
 
 /* Grid Controls */
@@ -42,6 +44,8 @@
 
 .react-grid-layout {
   position: relative;
+  min-height: inherit;
+  overflow: visible;
 }
 
 .react-grid-item {
@@ -95,6 +99,13 @@
   overflow: hidden;
   position: relative;
   box-sizing: border-box;
+  min-height: 0;
+}
+
+/* Special styling for metrics grid cards */
+.react-grid-item .dashboard-card.metrics-grid {
+  padding: 0.5rem;
+  overflow: visible; /* Allow metrics to be visible but contained */
 }
 
 .react-grid-item .dashboard-card .card-header {
@@ -149,8 +160,33 @@
   align-content: center;
 }
 
+.react-grid-item .dashboard-card.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
 .react-grid-item .dashboard-card.metrics-grid .metric-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.75rem;
   text-align: center;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  height: fit-content;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.react-grid-item .dashboard-card.metrics-grid .metric-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: none; /* Prevent transform that breaks grid positioning */
 }
 
 .react-grid-item .dashboard-card.metrics-grid .metric-value {
@@ -169,10 +205,32 @@
   .react-grid-item {
     margin-bottom: 16px;
   }
-  
-  .react-grid-item .dashboard-card {
-    padding: 0.75rem;
-  }
+}
+
+/* Override DashboardPage.css metric-item styles within grid */
+.react-grid-item .dashboard-card .metric-item {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 0.75rem !important;
+  text-align: center !important;
+  transition: all 0.2s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+  height: fit-content !important;
+  min-height: 60px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  transform: none !important; /* Override any transforms */
+  z-index: 1 !important; /* Ensure proper stacking */
+}
+
+.react-grid-item .dashboard-card .metric-item:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  transform: none !important; /* Prevent transform that breaks grid positioning */
+  box-shadow: none !important; /* Remove problematic shadows */
 }
 
 /* Dragging and interaction states */

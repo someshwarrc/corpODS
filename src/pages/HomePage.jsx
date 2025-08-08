@@ -1,65 +1,30 @@
 import React, { useRef } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Sphere, MeshDistortMaterial, Float, Environment } from '@react-three/drei'
+import { Canvas } from '@react-three/fiber'
+import { Environment } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import DemoInstructions from '../components/DemoInstructions'
+import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, AreaChart, Area } from 'recharts'
+import { InteractiveSphere, FloatingParticles } from '../components/3d'
 import './HomePage.css'
 
-// Animated 3D sphere component
-const AnimatedSphere = () => {
-  const meshRef = useRef()
-
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.3) * 0.2
-      meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.2) * 0.2
-    }
-  })
-
-  return (
-    <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-      <Sphere ref={meshRef} args={[1.2, 32, 32]} position={[0, 0, 0]}>
-        <MeshDistortMaterial
-          color="#58B947"
-          roughness={0.2}
-          metalness={0.6}
-          distort={0.15}
-          speed={1.5}
-          transparent
-          opacity={0.8}
-        />
-      </Sphere>
-    </Float>
-  )
-}
-
-// Floating particles component
-const FloatingParticles = () => {
-  const particles = Array.from({ length: 15 }, (_, i) => ({
-    id: i,
-    position: [
-      (Math.random() - 0.5) * 12,
-      (Math.random() - 0.5) * 12,
-      (Math.random() - 0.5) * 12
-    ],
-    scale: Math.random() * 0.05 + 0.02
-  }))
-
-  return (
-    <>
-      {particles.map((particle) => (
-        <Float key={particle.id} speed={Math.random() * 1 + 0.5}>
-          <Sphere args={[particle.scale]} position={particle.position}>
-            <meshBasicMaterial color="#0072CE" opacity={0.4} transparent />
-          </Sphere>
-        </Float>
-      ))}
-    </>
-  )
-}
-
 const HomePage = () => {
+  // Sample data for KPI charts
+  const revenueData = [
+    { month: 'Jan', revenue: 12.5, target: 10 },
+    { month: 'Feb', revenue: 15.2, target: 12 },
+    { month: 'Mar', revenue: 18.8, target: 15 },
+    { month: 'Apr', revenue: 22.1, target: 18 },
+    { month: 'May', revenue: 25.6, target: 20 },
+    { month: 'Jun', revenue: 28.3, target: 22 }
+  ]
+
+  const monthlyTrendData = [
+    { month: 'Q1', value: 45.2 },
+    { month: 'Q2', value: 52.8 },
+    { month: 'Q3', value: 48.1 },
+    { month: 'Q4', value: 61.5 }
+  ]
+
   const pageVariants = {
     initial: { opacity: 0, y: 20 },
     in: { opacity: 1, y: 0 },
@@ -104,47 +69,160 @@ const HomePage = () => {
       variants={pageVariants}
       transition={pageTransition}
     >
-      {/* 3D Background */}
-      <div className="canvas-container">
-        <Canvas camera={{ position: [0, 0, 6], fov: 60 }}>
-          <ambientLight intensity={0.4} />
-          <directionalLight position={[5, 5, 5]} intensity={0.8} />
-          <pointLight position={[-5, -5, -5]} color="#0072CE" intensity={0.3} />
+      {/* Hero Title Overlay */}
+      <motion.div
+        className="hero-title-overlay"
+        variants={itemVariants}
+        initial="initial"
+        animate="in"
+      >
+        <h1 className="hero-title-main">
+          <span className="title-main">CorpODS</span>
+          <span className="title-sub">Corporate Operations Decision Support</span>
+        </h1>
+      </motion.div>
+
+      {/* 3D Background - Positioned on right half with cursor interaction */}
+      <div className="canvas-container-right">
+        <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
+          <ambientLight intensity={0.6} />
+          <directionalLight position={[10, 10, 10]} intensity={1.2} />
+          <pointLight position={[-10, -10, -10]} color="#0072CE" intensity={0.5} />
+          <spotLight position={[0, 10, 0]} angle={0.3} penumbra={0.2} intensity={0.8} color="#58B947" />
           
-          <AnimatedSphere />
+          <InteractiveSphere />
           <FloatingParticles />
           
           <Environment preset="night" />
-          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
         </Canvas>
       </div>
 
-      {/* Content Overlay */}
+      {/* Left Side - Combined Overview and KPI Section */}
       <motion.div
-        className="homepage-content"
+        className="left-content-section"
         variants={containerVariants}
         initial="initial"
         animate="in"
       >
-        <motion.div className="hero-section" variants={itemVariants}>
-          <h1 className="hero-title">
-            <span className="title-main">CorpODS</span>
-            <span className="title-sub">Corporate Operations Decision Support</span>
-          </h1>
-          <p className="hero-description">
-            Advanced analytics and monitoring solutions for oil & gas operations.
-            Make data-driven decisions with real-time insights and predictive intelligence.
-          </p>
+        {/* Overview Content Card */}
+        <motion.div
+          className="overview-card-left"
+          variants={itemVariants}
+        >
+          <div className="card-header">
+            <h3>System Overview</h3>
+            <div className="status-indicator">
+              <span className="status-dot active"></span>
+              <span>All Systems Operational</span>
+            </div>
+          </div>
+          <div className="overview-content">
+            <p>
+              Advanced analytics and monitoring solutions for oil & gas operations. 
+              Make data-driven decisions with real-time insights and predictive intelligence.
+            </p>
+          </div>
         </motion.div>
 
-        <motion.div className="features-grid" variants={itemVariants}>
-          <Link to="/asset-analytics" className="feature-card">
+        {/* KPI Cards and Revenue Visuals */}
+        <motion.div className="kpi-section-left" variants={itemVariants}>
+          <div className="kpi-cards-left">
+            <div className="kpi-card primary">
+              <div className="kpi-header">
+                <h4>Total Revenue</h4>
+                <span className="trend-up">↗</span>
+              </div>
+              <div className="kpi-value">$125.8M</div>
+              <div className="kpi-change">+12.5% vs last quarter</div>
+            </div>
+
+            <div className="kpi-card">
+              <div className="kpi-header">
+                <h4>Monthly Target</h4>
+                <span className="trend-up">↗</span>
+              </div>
+              <div className="kpi-value">$22.1M</div>
+              <div className="kpi-change">Above target by 8%</div>
+            </div>
+
+            <div className="kpi-card">
+              <div className="kpi-header">
+                <h4>Growth Rate</h4>
+                <span className="trend-up">↗</span>
+              </div>
+              <div className="kpi-value">18.3%</div>
+              <div className="kpi-change">Year over year</div>
+            </div>
+          </div>
+
+          <div className="revenue-charts-left">
+            <div className="chart-card">
+              <h4>Revenue vs Target (Monthly)</h4>
+              <ResponsiveContainer width="100%" height={120}>
+                <LineChart data={revenueData}>
+                  <XAxis dataKey="month" axisLine={false} tickLine={false} />
+                  <YAxis hide />
+                  <Line
+                    type="monotone"
+                    dataKey="revenue"
+                    stroke="#58B947"
+                    strokeWidth={3}
+                    dot={{ r: 4, fill: '#58B947' }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="target"
+                    stroke="#0072CE"
+                    strokeWidth={2}
+                    strokeDasharray="5 5"
+                    dot={{ r: 3, fill: '#0072CE' }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="chart-card">
+              <h4>Quarterly Trend</h4>
+              <ResponsiveContainer width="100%" height={120}>
+                <AreaChart data={monthlyTrendData}>
+                  <XAxis dataKey="month" axisLine={false} tickLine={false} />
+                  <YAxis hide />
+                  <defs>
+                    <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#58B947" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#58B947" stopOpacity={0.1}/>
+                    </linearGradient>
+                  </defs>
+                  <Area
+                    type="monotone"
+                    dataKey="value"
+                    stroke="#58B947"
+                    strokeWidth={2}
+                    fillOpacity={1}
+                    fill="url(#colorRevenue)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Bottom Navigation - Compact */}
+      <motion.div
+        className="bottom-navigation"
+        variants={containerVariants}
+        initial="initial"
+        animate="in"
+      >
+        <motion.div className="compact-links" variants={itemVariants}>
+          <Link to="/asset-analytics" className="compact-link">
             <motion.div
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="card-content"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="compact-card"
             >
-              <div className="card-icon">
+              <div className="compact-icon">
                 <svg viewBox="0 0 24 24" className="icon">
                   <path
                     fill="currentColor"
@@ -152,18 +230,17 @@ const HomePage = () => {
                   />
                 </svg>
               </div>
-              <h3>Asset Predictive Analytics</h3>
-              <p>Monitor equipment health and predict maintenance needs with AI-powered analytics.</p>
+              <span>Asset Analytics</span>
             </motion.div>
           </Link>
 
-          <Link to="/operations" className="feature-card">
+          <Link to="/operations" className="compact-link">
             <motion.div
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="card-content"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="compact-card"
             >
-              <div className="card-icon">
+              <div className="compact-icon">
                 <svg viewBox="0 0 24 24" className="icon">
                   <path
                     fill="currentColor"
@@ -171,18 +248,17 @@ const HomePage = () => {
                   />
                 </svg>
               </div>
-              <h3>Operations Monitoring</h3>
-              <p>Real-time operational insights and performance monitoring across all facilities.</p>
+              <span>Operations</span>
             </motion.div>
           </Link>
 
-          <Link to="/lims" className="feature-card">
+          <Link to="/lims" className="compact-link">
             <motion.div
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="card-content"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="compact-card"
             >
-              <div className="card-icon">
+              <div className="compact-icon">
                 <svg viewBox="0 0 24 24" className="icon">
                   <path
                     fill="currentColor"
@@ -190,47 +266,37 @@ const HomePage = () => {
                   />
                 </svg>
               </div>
-              <h3>Laboratory Management</h3>
-              <p>Comprehensive lab data management and quality control systems.</p>
+              <span>LIMS</span>
             </motion.div>
           </Link>
-        </motion.div>
 
-        <motion.div className="cta-section" variants={itemVariants}>
-          <Link to="/about" className="cta-button">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="btn-primary cta-btn"
+          <Link to="/about" className="compact-link">
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="compact-card about-link"
             >
-              Learn More About Our Solutions
-              <svg viewBox="0 0 24 24" className="cta-icon">
+              <span>Learn More</span>
+              <svg viewBox="0 0 24 24" className="compact-arrow">
                 <path
                   fill="currentColor"
                   d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"
                 />
               </svg>
-            </motion.button>
+            </motion.div>
           </Link>
         </motion.div>
-      </motion.div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="scroll-indicator"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-      >
-        <svg viewBox="0 0 24 24" className="scroll-icon">
-          <path
-            fill="currentColor"
-            d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"
-          />
-        </svg>
+        {/* Interaction hint - Updated */}
+        <motion.div 
+          className="interaction-hint"
+          variants={itemVariants}
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ repeat: Infinity, duration: 3 }}
+        >
+          <span>Navigate to explore our dashboard solutions</span>
+        </motion.div>
       </motion.div>
-
-      {/* Demo Instructions */}
-      <DemoInstructions />
     </motion.div>
   )
 }

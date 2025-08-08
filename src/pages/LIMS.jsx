@@ -289,8 +289,8 @@ const LIMS = () => {
                 xAxisKey="volume"
                 yAxisKey="quality"
                 height={300}
-                dots={[
-                  { dataKey: 'quality', fill: '#0072CE', name: 'Batches' }
+                scatters={[
+                  { name: 'Batches', fill: '#0072CE', data: batchAnalysisData }
                 ]}
               />
             </div>

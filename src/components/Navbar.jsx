@@ -14,6 +14,7 @@ const Navbar = () => {
     { path: '/asset-analytics', label: 'Asset Predictive Analytics' },
     { path: '/operations', label: 'Operations Monitoring' },
     { path: '/lims', label: 'Laboratory Management' },
+    { path: '/data-validation', label: 'Data Validation' },
     { path: '/about', label: 'About' }
   ]
 

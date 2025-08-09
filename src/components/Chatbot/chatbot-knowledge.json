@@ -21,6 +21,12 @@
       "description": "Lab data management and analysis"
     },
     {
+      "id": "data-validation",
+      "label": "Data Validation & Reconciliation",
+      "icon": "🔍",
+      "description": "Data quality monitoring and reconciliation"
+    },
+    {
       "id": "support",
       "label": "Technical Support",
       "icon": "🛠️",
@@ -77,6 +83,23 @@
         "id": "regulatory-reporting",
         "label": "Regulatory Reporting",
         "response": "Automated regulatory reporting for laboratory operations:\n\n• EPA compliance reporting\n• Product quality certifications\n• Environmental monitoring reports\n• Custom regulatory templates\n\nReduces manual reporting time by 60-80% with automated data compilation."
+      }
+    ],
+    "data-validation": [
+      {
+        "id": "data-quality-monitoring",
+        "label": "Data Quality Monitoring",
+        "response": "Comprehensive data quality monitoring and validation:\n\n• Real-time data validation rules\n• Automated quality scoring\n• Exception handling and alerts\n• Data lineage tracking\n\nMonitor completeness, accuracy, consistency, timeliness, and validity across all data sources."
+      },
+      {
+        "id": "reconciliation-processes",
+        "label": "Automated Reconciliation",
+        "response": "Advanced reconciliation processes for data integrity:\n\n• Cross-system data matching\n• Automated exception handling\n• Rule-based reconciliation logic\n• Manual review workflows\n\nAchieves 89%+ automated matching with intelligent exception management."
+      },
+      {
+        "id": "validation-rules",
+        "label": "Custom Validation Rules",
+        "response": "Flexible validation rule engine:\n\n• Business rule configuration\n• Range and format validations\n• Cross-reference checks\n• Complex logic expressions\n\nConfigure custom validation rules without coding using our intuitive rule builder."
       }
     ],
     "support": [

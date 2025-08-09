@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import AssetAnalytics from './pages/AssetAnalytics'
 import OperationsMonitoring from './pages/OperationsMonitoring'
 import LIMS from './pages/LIMS'
+import DataValidation from './pages/DataValidation'
 import About from './pages/About'
 import './App.css'
 
@@ -20,6 +21,7 @@ function App() {
             <Route path="/asset-analytics" element={<AssetAnalytics />} />
             <Route path="/operations" element={<OperationsMonitoring />} />
             <Route path="/lims" element={<LIMS />} />
+            <Route path="/data-validation" element={<DataValidation />} />
             <Route path="/about" element={<About />} />
           </Routes>
         </AnimatePresence>

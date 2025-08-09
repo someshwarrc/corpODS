@@ -137,7 +137,7 @@ const HomePage = () => {
           animate={overviewHasBeenInView ? "in" : "initial"}
         >
           <div className="card-header">
-            <h3>System Overview</h3>
+            <h3>Overview</h3>
             <div className="status-indicator">
               <span className="status-dot active"></span>
               <span>All Systems Operational</span>
@@ -328,6 +328,24 @@ const HomePage = () => {
                 </svg>
               </div>
               <span>LIMS</span>
+            </motion.div>
+          </Link>
+
+          <Link to="/data-validation" className="compact-link">
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="compact-card"
+            >
+              <div className="compact-icon">
+                <svg viewBox="0 0 24 24" className="icon">
+                  <path
+                    fill="currentColor"
+                    d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11.5C15.4,12.1 16,13.1 16,14V18C16,19.1 15.1,20 14,20H10C8.9,20 8,19.1 8,18V14C8,13.1 8.6,12.1 9.2,11.5V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,10V11.5H13.5V10C13.5,8.7 12.8,8.2 12,8.2Z"
+                  />
+                </svg>
+              </div>
+              <span>Data Validation</span>
             </motion.div>
           </Link>
 
